@@ -1,0 +1,14 @@
+{
+  "name": "claude-bokun-skills",
+  "description": "Marketplace hosting the bokun-skills Claude Code plugin.",
+  "owner": { "name": "Thanh Duong", "url": "https://github.com/duongxthanh" },
+  "plugins": [
+    {
+      "name": "bokun-skills",
+      "description": "Operate Bokun through the browser with battle-tested skills: close/open dates, availability, reports, booking lookup, OTA cross-check. No API key required.",
+      "author": { "name": "Thanh Duong" },
+      "category": "productivity",
+      "source": "."
+    }
+  ]
+}

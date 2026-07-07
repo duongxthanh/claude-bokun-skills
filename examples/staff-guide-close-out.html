@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Close Out a Specific Date on Bokun — Staff Guide</title>
+<style>
+  :root{
+    --ink:#1f2430; --muted:#6b7280; --line:#e5e7eb; --bg:#f6f7f9;
+    --green:#16a34a; --green-bg:#ecfdf5; --green-line:#a7f3d0;
+    --red:#dc2626; --red-bg:#fef2f2; --red-line:#fecaca;
+    --amber:#b45309; --amber-bg:#fffbeb; --amber-line:#fde68a;
+    --accent:#0f766e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;font-size:15.5px}
+  .wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+  header.doc{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;
+    border-radius:16px;padding:26px 28px;box-shadow:0 8px 24px rgba(15,118,110,.18)}
+  header.doc h1{margin:0 0 6px;font-size:23px;letter-spacing:.2px}
+  header.doc p{margin:0;opacity:.92;font-size:14px}
+  .verify{display:inline-block;margin-top:12px;background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.3);padding:4px 11px;border-radius:999px;font-size:12.5px}
+  .byline{color:var(--muted);font-size:13px;margin:12px 2px 0}
+  section{background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:22px 24px;margin-top:18px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  h2{font-size:18px;margin:0 0 14px;display:flex;align-items:center;gap:9px}
+  h3{font-size:15px;margin:20px 0 9px;color:var(--accent)}
+  .tldr{border-left:5px solid var(--green);background:var(--green-bg)}
+  .tldr h2{color:var(--green)}
+  ol{margin:0;padding-left:22px}
+  ol li{margin:8px 0}
+  ol ul{margin:6px 0 0;padding-left:20px}
+  ol ul li{margin:4px 0}
+  .pill{display:inline-block;background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;
+    border-radius:6px;padding:1px 7px;font-weight:600;font-size:13.5px}
+  .k{font-weight:700}
+
+  /* Recreated Bokun departure panel (generic placeholders, not a real screenshot) */
+  .mock{border:1px solid #d8dbe0;border-radius:10px;overflow:hidden;margin:14px 0 6px;
+    font-size:13px;background:#fff}
+  .mock .bar{background:#2f6fed;color:#fff;font-weight:600;padding:7px 12px;font-size:12.5px}
+  .mock .body{display:flex;flex-wrap:wrap}
+  .mock .left{flex:1 1 60%;min-width:300px;padding:6px 0;border-right:1px solid var(--line)}
+  .mock .right{flex:1 1 38%;min-width:230px;padding:12px 14px;background:#fafafa}
+  table.grid{width:100%;border-collapse:collapse}
+  table.grid th{font-size:11px;color:var(--muted);text-align:right;font-weight:600;
+    padding:6px 12px;border-bottom:1px solid var(--line)}
+  table.grid th:first-child{text-align:left}
+  table.grid td{padding:9px 12px;text-align:right;border-bottom:1px solid #f1f2f4}
+  table.grid td:first-child{text-align:left;font-weight:600}
+  .prodname{font-weight:700;padding:9px 12px;font-size:12.5px;background:#f8fafc}
+  .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+  .tag.ok{background:var(--green-bg);color:var(--green);border:1px solid var(--green-line)}
+  .tag.no{background:var(--red-bg);color:var(--red);border:1px solid var(--red-line)}
+  .btn-close{display:inline-block;background:var(--red);color:#fff;text-align:center;
+    padding:9px 16px;border-radius:7px;font-weight:600;font-size:13px}
+  .caption{font-size:12px;color:var(--muted);margin:6px 0 0;text-align:center}
+
+  .note{border-radius:10px;padding:14px 16px;margin:14px 0;font-size:14px}
+  .note.danger{background:var(--red-bg);border:1px solid var(--red-line);color:#7f1d1d}
+  .note.danger b{color:var(--red)}
+
+  .footer{color:var(--muted);font-size:12.5px;margin-top:22px;text-align:center;line-height:1.7}
+  @media(max-width:560px){.mock .left{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="doc">
+    <h1>Close Out a Specific Date on Bokun — Stop Taking Bookings for One Day</h1>
+    <p>Sample Vendor · Bokun Booking Calendar</p>
+    <span class="verify">✔ Verified procedure — battle-tested in production</span>
+  </header>
+
+  <p class="byline">Example handout derived from the /bokun-close-date skill's knowledge. All vendor details are genericized.</p>
+
+  <!-- TL;DR -->
+  <section class="tldr">
+    <h2>⚡ Quick answer</h2>
+    <p style="margin:0">Use this to <b>stop selling tickets for one date</b> (sold out, dark
+    night, private event…). The action is <b>reversible</b> and does <b>not cancel</b> any
+    guests who already booked.</p>
+  </section>
+
+  <!-- STEPS -->
+  <section>
+    <h2>✅ Steps</h2>
+    <ol>
+      <li>Log in to <span class="pill">https://&lt;your-vendor&gt;.bokun.io</span> (your Bokun account).</li>
+      <li>Go to <span class="k">Bookings → Calendar</span> (Booking Calendar).</li>
+      <li>Navigate to the <span class="k">date you want to close</span> — change month/week as needed.</li>
+      <li>Switch the filter to <span class="k">All departures</span> — this reveals dates with no bookings yet (the default filter only shows dates that already have bookings).</li>
+      <li><span class="k">Click the departure</span> for that exact date to open its detail panel.</li>
+      <li><span class="k">Check the guest count</span>, shown as <span class="pill">x/&lt;capacity&gt;</span>:
+        <ul>
+          <li><span class="pill">0/&lt;capacity&gt;</span> → safe to close.</li>
+          <li><b>x &gt; 0</b> (guests already booked) → <b>tell your manager before closing</b>. Closing out does not cancel guests, but everyone needs to know.</li>
+        </ul>
+      </li>
+      <li>Click <span class="k">Close out</span> → (Reason: optional) → <span class="k">Confirm</span>.</li>
+      <li>You'll see <b>"Successfully closed out departure"</b> and a <b>CLOSED</b> badge — done.</li>
+    </ol>
+
+    <h3>① Departure panel — what to check &amp; click</h3>
+    <div class="mock">
+      <div class="bar">Departure detail</div>
+      <div class="body">
+        <div class="left">
+          <div class="prodname">Your Experience Name — departure date</div>
+          <table class="grid">
+            <tr><th>&nbsp;</th><th>Guests booked</th><th>Capacity</th><th>Status</th></tr>
+            <tr>
+              <td>This departure</td>
+              <td>x</td>
+              <td>&lt;capacity&gt;</td>
+              <td><span class="tag ok">OPEN</span></td>
+            </tr>
+          </table>
+        </div>
+        <div class="right">
+          <h4 style="margin:0 0 9px;font-size:13.5px">Actions</h4>
+          <div class="btn-close">Close out</div>
+          <p class="caption">Reason: optional → Confirm</p>
+        </div>
+      </div>
+    </div>
+    <p class="caption">After confirming: toast <b>"Successfully closed out departure"</b> + a <b>CLOSED</b> badge on the departure.</p>
+  </section>
+
+  <!-- REOPEN -->
+  <section>
+    <h2>🔓 Reopening a closed date</h2>
+    <p style="margin:0">Open the same departure again → click <span class="k">Open departure</span>.</p>
+  </section>
+
+  <!-- WARNING -->
+  <div class="note danger">
+    <b>⚠️ NEVER do this:</b> do not open the Experience editor → Calendar and click
+    <b>"Remove this availability rule"</b>. Most experiences have only <b>one recurring rule</b>
+    covering the entire calendar — removing it <b>permanently closes every date</b>, including
+    dates that already have guests booked.<br>
+    To close a single date, <b>only use Close out in the Booking Calendar</b> — never the
+    Experience editor.
+  </div>
+
+  <p class="footer">
+    Sample vendor · Bokun extranet — staff reference<br>
+    Genericized for publication: replace <code>&lt;your-vendor&gt;</code> and <code>&lt;capacity&gt;</code> with your own account and experience's numbers.
+  </p>
+
+</div>
+</body>
+</html>

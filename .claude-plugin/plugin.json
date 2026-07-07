@@ -1,0 +1,9 @@
+{
+  "name": "bokun-skills",
+  "description": "Battle-tested Claude Code skills for operating Bokun (tour & activity booking platform) through the browser — close/open dates, availability & capacity, sales reports, booking lookup, and OTA cross-check audits — with production-learned safety guardrails. No API key required: works on any Bokun plan via your logged-in browser session.",
+  "version": "0.1.0",
+  "author": "Thanh Duong",
+  "homepage": "https://github.com/duongxthanh/claude-bokun-skills",
+  "license": "MIT",
+  "keywords": ["bokun", "tours", "activities", "booking", "ota", "hospitality", "travel", "browser-automation", "skill"]
+}

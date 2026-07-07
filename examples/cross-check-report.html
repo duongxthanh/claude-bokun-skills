@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OTA Cross-Check — The River Lantern Show (sample, 2026-06-20)</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --muted:#5b6770; --line:#d9dee3; --bg:#ffffff;
+    --gold:#b07a2c; --silver-bg:#f4f6f8;
+    --red:#c0392b; --redbg:#fdecea; --amber:#b9770e; --amberbg:#fdf6e3;
+    --green:#2e7d32; --greenbg:#eaf5ea; --bokun:#0a6b3b;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  body{
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:#eceff1; margin:0; line-height:1.5;
+    font-size:13px;
+  }
+  .page{
+    max-width:1000px; margin:24px auto; background:var(--bg);
+    padding:38px 44px; box-shadow:0 2px 14px rgba(0,0,0,.12);
+  }
+  header.rep{border-bottom:3px solid var(--gold); padding-bottom:16px; margin-bottom:22px;}
+  header.rep .eyebrow{letter-spacing:.14em; text-transform:uppercase; font-size:10.5px; color:var(--gold); font-weight:700;}
+  header.rep h1{font-size:23px; margin:6px 0 4px; line-height:1.25;}
+  header.rep .sub{color:var(--muted); font-size:12.5px;}
+  .meta-grid{display:flex; flex-wrap:wrap; gap:8px 26px; margin-top:12px; font-size:11.5px; color:var(--muted);}
+  .meta-grid b{color:var(--ink);}
+  h2{font-size:15.5px; margin:30px 0 10px; padding-left:10px; border-left:4px solid var(--gold);}
+  h2 .n{color:var(--gold);}
+  p.lead{margin:6px 0 14px; color:var(--muted);}
+  table{width:100%; border-collapse:collapse; margin:6px 0 4px; font-size:12px;}
+  th,td{border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top;}
+  thead th{background:#2c3539; color:#fff; font-weight:600; font-size:11.5px;}
+  thead th.bokun{background:var(--bokun);}
+  tbody th{background:var(--silver-bg); font-weight:600; white-space:nowrap;}
+  tr:nth-child(even) td{background:#fafbfc;}
+  .price{font-variant-numeric:tabular-nums; font-weight:600;}
+  .src-bokun{color:var(--bokun); font-weight:700;}
+  .tag{display:inline-block; font-size:10px; font-weight:700; padding:1px 6px; border-radius:10px; vertical-align:middle;}
+  .tag.unavail{background:var(--redbg); color:var(--red);}
+  .tag.promo{background:var(--amberbg); color:var(--amber);}
+  .tag.ok{background:var(--greenbg); color:var(--green);}
+  .check{color:var(--green); font-weight:700;}
+  .sev{font-weight:700; white-space:nowrap; text-align:center;}
+  .sev.hi{color:var(--red);}
+  .sev.md{color:var(--amber);}
+  .sev.lo{color:#8a8a8a;}
+  .callout{background:#fbf6ec; border:1px solid #ecd9b0; border-left:4px solid var(--gold);
+    padding:12px 15px; border-radius:4px; margin:14px 0; font-size:12.5px;}
+  .callout b{color:var(--gold);}
+  ul.tight{margin:6px 0 0; padding-left:20px;}
+  ul.tight li{margin:3px 0;}
+  .row-issue th{background:var(--silver-bg);}
+  .issue-hi td:first-child{border-left:3px solid var(--red);}
+  .issue-md td:first-child{border-left:3px solid var(--amber);}
+  .footer-actions{margin-top:26px; background:#f4f6f8; border:1px solid var(--line); border-radius:6px; padding:16px 20px;}
+  .footer-actions h3{margin:0 0 8px; font-size:14px;}
+  .footer-actions ol{margin:0; padding-left:20px;}
+  .footer-actions ol li{margin:5px 0;}
+  footer.rep{margin-top:22px; padding-top:12px; border-top:1px solid var(--line); font-size:10.5px; color:var(--muted);}
+  .legend{font-size:10.5px; color:var(--muted); margin:4px 0 0;}
+  @media print{
+    body{background:#fff; font-size:11px;}
+    .page{box-shadow:none; margin:0; max-width:none; padding:14mm 12mm;}
+    h2{margin-top:18px;}
+    table{font-size:10px;}
+    thead th{font-size:10px;}
+    .no-print{display:none;}
+    section{break-inside:avoid;}
+    tr{break-inside:avoid;}
+  }
+  @page{size:A4; margin:10mm;}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="rep">
+    <div class="eyebrow">Sales Channel Cross-Check Report · Internal Audit</div>
+    <h1>The River Lantern Show<br>“River of Lights” — Riverside Theatre Dinner Show</h1>
+    <div class="sub">Price &amp; content cross-check between the Bokun source of truth, the website, and 3 OTAs (GetYourGuide · Viator · a regional OTA)</div>
+    <div class="meta-grid">
+      <span><b>Audit date:</b> 2026-06-20</span>
+      <span><b>Source of truth:</b> Bokun ID 1234567 — status <b>Active</b></span>
+      <span><b>Operator:</b> Riverside Village (fictionalized)</span>
+      <span><b>Currency:</b> VND</span>
+    </div>
+  </header>
+
+  <p class="sub">Example report produced by the /bokun-cross-check skill. All vendor details — names, IDs, prices, ticket tiers, seat counts, schedule — are fictionalized for demonstration; the structure and findings pattern come from a real audit.</p>
+
+  <div class="callout">
+    <b>Headline:</b> Prices on all 3 OTAs are <b>exactly 50%</b> of the Bokun base price for all three ticket tiers (verified per tier:
+    900,000÷2 = 450,000 · 1,600,000÷2 = 800,000 · 2,200,000÷2 = 1,100,000). The website shows the <b>full price</b> (= Bokun)
+    with a promo banner. Two price tiers are running in parallel — and <b>the promo is noted to expire on 2026-06-30</b>.
+  </div>
+
+  <!-- SECTION 1 -->
+  <section>
+  <h2><span class="n">1.</span> Ticket Prices by Tier (VND/guest)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Tier</th>
+        <th class="bokun">Bokun (base)</th>
+        <th>Website</th>
+        <th>GetYourGuide</th>
+        <th>Viator</th>
+        <th>Regional OTA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>Standard — seats 41–120</th>
+        <td class="price src-bokun">900,000</td>
+        <td class="price">900,000 <span class="tag promo">promo “from 449,000”</span></td>
+        <td class="price">450,000</td>
+        <td class="price">≈ 450,000 <span class="legend">($17.58)</span></td>
+        <td class="price">450,000 <span class="tag unavail">Unavailable</span></td>
+      </tr>
+      <tr>
+        <th>Premium — seats 13–40</th>
+        <td class="price src-bokun">1,600,000</td>
+        <td class="price">1,600,000</td>
+        <td class="price">800,000</td>
+        <td class="price">— <span class="legend">(only shows “from”)</span></td>
+        <td class="price">800,000 <span class="tag unavail">Unavailable</span></td>
+      </tr>
+      <tr>
+        <th>VIP — seats 1–12</th>
+        <td class="price src-bokun">2,200,000</td>
+        <td class="price">2,200,000</td>
+        <td class="price">1,100,000</td>
+        <td class="price">— <span class="legend">(only shows “from”)</span></td>
+        <td class="price">1,100,000 <span class="tag unavail">Unavailable</span></td>
+      </tr>
+      <tr>
+        <th>Pricing mechanism</th>
+        <td class="src-bokun">Full price</td>
+        <td>Full list price + promo banner</td>
+        <td><b>50% off</b></td>
+        <td><b>50% off</b></td>
+        <td><b>50% off</b></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="legend">Viator converts USD→VND at a rate of ~25,650 ($17.58 ≈ 450,000). GetYourGuide was verified across all 3 tiers when selecting the date 2026-06-25.</p>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section>
+  <h2><span class="n">2.</span> Description · Schedule · Conditions</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th class="bokun">Bokun</th>
+        <th>Website</th>
+        <th>GetYourGuide</th>
+        <th>Viator</th>
+        <th>Regional OTA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>Show name</th>
+        <td>—</td>
+        <td>River of Lights – A Riverside Folk Tale</td>
+        <td>“River of Lights”</td>
+        <td>“River of Lights”</td>
+        <td>“River of Lights”</td>
+      </tr>
+      <tr>
+        <th>Description</th>
+        <td>(editor)</td>
+        <td><span class="check">✔</span> consistent</td>
+        <td><span class="check">✔</span> consistent</td>
+        <td><span class="check">✔</span> shortened</td>
+        <td><span class="check">✔</span> consistent</td>
+      </tr>
+      <tr>
+        <th>Show time</th>
+        <td>18:30–20:30<br><span class="legend">(date-only, the system does not attach a time)</span></td>
+        <td>18:30 Daily</td>
+        <td>6:30–8:30 PM<br><span class="legend">18:00 welcome / 18:30 show</span></td>
+        <td>—</td>
+        <td>18:30 Daily</td>
+      </tr>
+      <tr>
+        <th>Closed on Mondays</th>
+        <td><span class="check">✔</span> Mon unchecked</td>
+        <td><span class="check">✔</span> Closed Mon</td>
+        <td><span class="check">✔</span> calendar greys out Mon</td>
+        <td>—</td>
+        <td><span class="check">✔</span> Closed Mon</td>
+      </tr>
+      <tr>
+        <th>Duration</th>
+        <td>18:30–20:30 (~2h)</td>
+        <td><b>1.5h / 90 minutes</b></td>
+        <td><b>2 hours</b></td>
+        <td>1h30–2h</td>
+        <td><b>1.5h / 90 minutes</b></td>
+      </tr>
+      <tr>
+        <th>Age requirement</th>
+        <td>—</td>
+        <td>6+</td>
+        <td>6+</td>
+        <td>6+</td>
+        <td>6+</td>
+      </tr>
+      <tr>
+        <th>Free cancellation</th>
+        <td>—</td>
+        <td>—</td>
+        <td>24h before</td>
+        <td>24h before</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <th>Sales date range</th>
+        <td>Recurring rule covers the whole calendar</td>
+        <td>—</td>
+        <td>“New activity”</td>
+        <td>—</td>
+        <td>2026-06-01 – 2027-12-31</td>
+      </tr>
+    </tbody>
+  </table>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section>
+  <h2><span class="n">3.</span> Mismatches — Need Action</h2>
+  <table>
+    <thead>
+      <tr><th style="width:18px">#</th><th>Issue</th><th>Details</th><th style="width:70px">Severity</th></tr>
+    </thead>
+    <tbody>
+      <tr class="issue-hi">
+        <th>1</th>
+        <td>Promo expiring soon</td>
+        <td>The website lists the promo as <b>“2026-05-20 – 2026-06-30 only”</b>. Today is 2026-06-20 — about 10 days left. OTA prices are currently -50%.
+          <b>Needs verification:</b> after 2026-06-30, will the OTAs automatically revert to full price, or does it need a manual change in Bokun?</td>
+        <td class="sev hi">🔴 High</td>
+      </tr>
+      <tr class="issue-hi">
+        <th>2</th>
+        <td>Regional OTA can’t sell</td>
+        <td>All 3 tiers show <b>“Unavailable”</b> — the listing is live but has no inventory for guests to book. Guests will see the price but cannot purchase.</td>
+        <td class="sev hi">🔴 High</td>
+      </tr>
+      <tr class="issue-md">
+        <th>3</th>
+        <td>Banner price off by 1,000 VND</td>
+        <td>The website banner reads “from <b>449,000</b>”, but the actual OTA price = <b>450,000</b> (900,000÷2). The banner rounds down.</td>
+        <td class="sev md">🟡 Medium</td>
+      </tr>
+      <tr class="issue-md">
+        <th>4</th>
+        <td>Duration wording mismatch</td>
+        <td>GetYourGuide says “2 hours” (the whole 18:30–20:30 session) vs Website/Regional OTA “90 minutes” (show length) vs Viator “1h30–2h”. Should standardize one wording across all channels.</td>
+        <td class="sev md">🟡 Medium</td>
+      </tr>
+      <tr class="issue-md">
+        <th>5</th>
+        <td>Premium tier wine volume mismatch</td>
+        <td>GetYourGuide: “sparkling wine <b>150ml</b>” · Regional OTA: “Prosecco <b>125ml</b>”. The website does not state a volume.</td>
+        <td class="sev lo">🟢 Minor</td>
+      </tr>
+      <tr class="issue-md">
+        <th>6</th>
+        <td>VIP inclusion mismatch</td>
+        <td>Regional OTA: “1 soft drink/beer <b>+</b> 1 bottle of Prosecco 250ml”. GetYourGuide: only “1 bottle of Prosecco 250ml” (missing the soft drink/beer part).</td>
+        <td class="sev lo">🟢 Minor</td>
+      </tr>
+      <tr class="issue-md">
+        <th>7</th>
+        <td>Sparkling wine name mismatch</td>
+        <td>The OTA descriptions call it “Prosecco / sparkling wine”, but the pricing category in Bokun is “House Sparkling Brut NV”.</td>
+        <td class="sev lo">🟢 Minor</td>
+      </tr>
+    </tbody>
+  </table>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section>
+  <h2><span class="n">4.</span> Well-Matched Items</h2>
+  <ul class="tight">
+    <li>The show description “River of Lights – A Riverside Folk Tale” is consistent across all 4 channels.</li>
+    <li>The 3-tier structure Standard / Premium / VIP + seat counts (120 / 28 / 12) is consistent.</li>
+    <li>Bokun base price = website list price (900k / 1,600k / 2,200k) — exact match.</li>
+    <li>OTA price = exactly 50% of the base price, consistent across GetYourGuide / Viator / the regional OTA (verified per tier).</li>
+    <li>Closed-on-Monday matches across Bokun (Mon unchecked) + Website + Regional OTA + the GetYourGuide calendar.</li>
+    <li>Closed-out dates in Jun 2026 (22 · 25 · 29) are greyed out on the GetYourGuide calendar — matches the Bokun close-out schedule.</li>
+    <li>The 18:30–20:30 time matches between Bokun operating hours and GetYourGuide (6:30–8:30 PM).</li>
+    <li>Age requirement 6+ is consistent across all 4 channels.</li>
+  </ul>
+  </section>
+
+  <div class="footer-actions">
+    <h3>Action Priorities</h3>
+    <ol>
+      <li><b>-50% promo:</b> verify the discount mechanism pushed to OTAs in Bokun (Connectivity/Pricing) — does it turn off automatically after 2026-06-30, or does it need a manual change?</li>
+      <li><b>Regional OTA:</b> re-enable inventory (currently “Unavailable” on all 3 tiers) or remove the listing if not ready to sell.</li>
+      <li><b>Standardize content:</b> duration (90 minutes vs 2 hours), Premium tier wine volume (125 vs 150ml), VIP inclusions, sparkling wine name.</li>
+    </ol>
+  </div>
+
+  <footer class="rep">
+    Data pattern from a real audit run on 2026-06-20 (Bokun extranet, getyourguide.com, viator.com, one regional OTA, vendor website) — identifying details fictionalized.
+    Bokun base prices read from the product's own pricing rates. Report originally prepared for internal review.
+  </footer>
+
+</div>
+</body>
+</html>
